@@ -10,6 +10,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 public record AnthropicProperties(
         String baseUrl,
         String version,
+        String apiKey,           // BYOK: çağrı başına dışarıdan gelir; ASLA saklanmaz, ASLA loglanmaz
         String guardianModel,   // ucuz model — Bekçi rolü
         String judgeModel,      // ucuz model — Hakem denetimi
         int guardianMaxTokens,  // Bekçi yanıtını kısa tut (maliyet + oyun hissi)

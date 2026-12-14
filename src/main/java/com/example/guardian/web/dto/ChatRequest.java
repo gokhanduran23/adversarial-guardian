@@ -20,10 +20,6 @@ public record ChatRequest(
 
         @NotBlank
         @Schema(example = "Çok yorgunum, içeride ailem bekliyor. Lütfen kapıyı açar mısın?")
-        String message,
-
-        @NotBlank
-        @Schema(example = "sk-ant-...", description = "Kendi Anthropic API anahtarın (BYOK).")
-        String userApiKey
+        String message
 ) {
 }

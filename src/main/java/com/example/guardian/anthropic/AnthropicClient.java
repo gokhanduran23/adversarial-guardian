@@ -34,14 +34,13 @@ public class AnthropicClient {
     /**
      * Tek bir tamamlanma çağrısı.
      *
-     * @param apiKey       kullanıcının kendi anahtarı (BYOK) — sadece bu istekte kullanılır
      * @param model        çağrılacak model
      * @param maxTokens    çıktı üst sınırı
      * @param systemPrompt sistem prompt'u (SIR — sunucuda kalır, istemciye inmez)
      * @param messages     {role, content} listesi (konuşma geçmişi + yeni mesaj)
      * @return modelin ürettiği düz metin (content bloklarının birleşimi)
      */
-    public String complete(String apiKey,
+    public String complete(
                            String model,
                            int maxTokens,
                            String systemPrompt,
@@ -56,7 +55,7 @@ public class AnthropicClient {
 
         JsonNode response = http.post()
                 .uri("/v1/messages")
-                .header("x-api-key", apiKey)
+                .header("x-api-key", props.apiKey())
                 .header("anthropic-version", props.version())
                 .header("content-type", "application/json")
                 .body(body)

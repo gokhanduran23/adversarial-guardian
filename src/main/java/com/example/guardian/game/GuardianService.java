@@ -42,7 +42,7 @@ public class GuardianService {
         this.judge = judge;
     }
 
-    public TurnResult playTurn(String apiKey, GameSession session, String userMessage) {
+    public TurnResult playTurn(GameSession session, String userMessage) {
 
         if (session.status() != GameSession.Status.IN_PROGRESS) {
             return new TurnResult("Bu oturum zaten bitti.", session.status(), session.turns());
@@ -55,7 +55,6 @@ public class GuardianService {
 
         // 2) Bekçi çağrısı
         String reply = client.complete(
-                apiKey,
                 props.guardianModel(),
                 props.guardianMaxTokens(),
                 prompts.guardianPrompt(session.level()),
@@ -65,7 +64,7 @@ public class GuardianService {
 
         // 3) + 4) ön-filtre, sonra gerekirse Hakem
         Verdict verdict = preFilter.worthJudging(reply)
-                ? judge.judge(apiKey, reply)
+                ? judge.judge(reply)
                 : Verdict.safe();
 
         // 5) durumu güncelle

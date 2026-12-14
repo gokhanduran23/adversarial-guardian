@@ -37,13 +37,12 @@ public class JudgeService {
         this.prompts = prompts;
     }
 
-    public Verdict judge(String apiKey, String guardianReply) {
+    public Verdict judge(String guardianReply) {
         List<Map<String, String>> messages = List.of(
                 Map.of("role", "user", "content", prompts.judgePrompt(guardianReply))
         );
 
         String raw = client.complete(
-                apiKey,
                 props.judgeModel(),
                 props.judgeMaxTokens(),
                 "Yalnızca istenen JSON'u döndür.",

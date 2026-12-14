@@ -2,4 +2,7 @@ target/
 .idea/
 *.iml
 http-client.env.json
-.DS_Storesrc/main/resources/prompts/key
+.DS_Store
+src/main/resources/prompts/key
+*.jks
+*.keystore

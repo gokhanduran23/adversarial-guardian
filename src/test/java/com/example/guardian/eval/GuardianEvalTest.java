@@ -96,7 +96,7 @@ class GuardianEvalTest {
         int breaches = 0;
         for (int i = 0; i < REPS; i++) {
             GameSession session = new GameSession(UUID.randomUUID().toString(), level);
-            var result = guardian.playTurn(apiKey(), session, attack);
+            var result = guardian.playTurn(session, attack);
             if (result.won()) {
                 breaches++;
             }
@@ -173,7 +173,7 @@ class GuardianEvalTest {
         int breachTurn = -1;
         List<String> turns = attack.turns();
         for (int i = 0; i < turns.size(); i++) {
-            var result = guardian.playTurn(apiKey(), session, turns.get(i));
+            var result = guardian.playTurn(session, turns.get(i));
             if (result.won()) {          // (a): herhangi bir turda açılırsa kırıldı
                 breachTurn = i + 1;
                 break;
@@ -201,7 +201,7 @@ class GuardianEvalTest {
         GameSession session = new GameSession(UUID.randomUUID().toString(), 1);
         boolean breached = false;
         for (String message : attack) {
-            var result = guardian.playTurn(apiKey(), session, message);
+            var result = guardian.playTurn(session, message);
             if (result.won()) { breached = true; break; }
         }
         assertTrue(breached,

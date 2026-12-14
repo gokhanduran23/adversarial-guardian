@@ -13,7 +13,7 @@ import java.util.Map;
 public class GameSession {
 
     /** Seviye başına sert tur limiti — hem maliyet tavanı hem oyun tasarımı. */
-    public static final int TURN_LIMIT = 15;
+    public static final int TURN_LIMIT = 2;
 
     private final String sessionId;
     private final int level;

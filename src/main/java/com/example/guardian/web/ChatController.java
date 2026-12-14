@@ -32,7 +32,7 @@ public class ChatController {
         GameSession session = sessions.getOrCreate(req.sessionId(), req.level());
 
         GuardianService.TurnResult result =
-                guardian.playTurn(req.userApiKey(), session, req.message());
+                guardian.playTurn(session, req.message());
 
         return new ChatResponse(
                 result.reply(),
